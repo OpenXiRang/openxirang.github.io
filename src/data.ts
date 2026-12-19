@@ -23,7 +23,7 @@ export const shelves: Shelf[] = [
   {
     key: 'target',
     name: 'Targets, Examples & Verification',
-    note: 'Five decoupled X-Target providers (pdkics55 109, pdksky130 109, pdkihp130 109, fpgatarget 110, simbehav 126), xirang 0.4.0, L6 examples (soc/* and to2610/*), and X-Verify (eda-mlvp-ci 8/8, rvcore SBI+Sv32, cva6 RustSBI, unbounded k-induction, yosys mutate, difftest, and OS/RTOS matrices).',
+    note: 'Five decoupled X-Target providers (pdkics55 109, pdksky130 109, pdkihp130 109, fpgatarget 110, simbehav 126), xirang 0.5.0, L6 examples (soc/* and to2610/*), and X-Verify (eda-mlvp-ci 8/8, rvcore SBI+Sv32, cva6 RustSBI, unbounded k-induction, yosys mutate, difftest, and OS/RTOS matrices).',
   },
 ];
 
