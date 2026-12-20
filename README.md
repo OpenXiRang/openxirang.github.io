@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>OpenXiRang.github.io</h1>
+<h1>openxirang.github.io</h1>
 
 <a href="https://openxirang.github.io"><img alt="site" src="https://img.shields.io/badge/web-openxirang.github.io-4C6A92?style=flat-square"></a>
 <a href="LICENSE-MIT"><img alt="MIT" src="https://img.shields.io/badge/MIT-5E81AC?style=flat-square"></a>
