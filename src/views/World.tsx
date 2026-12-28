@@ -1,3 +1,5 @@
+import { projects } from '../projects';
+import Scene from '../art/Scene';
 import type { Dict } from '../i18n';
 import catalog from '../data/catalog.generated';
 
@@ -5,77 +7,46 @@ type View = 'world' | 'atlas';
 
 export default function World({ t, onGo }: { t: Dict; onGo: (v: View) => void }) {
   return (
-    <div>
-      <section className="hero">
-        <h1>
-          {t.hero.title}
-        </h1>
-        <p className="lead">{t.hero.lead}</p>
-        <div className="actions">
-          <a className="brush-link" href="https://github.com/OpenXiRang">
-            {t.hero.org}
-          </a>
-          <button className="brush-link" onClick={() => onGo('atlas')}>
-            {t.nav.atlas}
-          </button>
-        </div>
-      </section>
-
-      <section className="sec">
-        <h2>
-          <i className="seal-dot" />
-          {t.pillars.title}
-        </h2>
-        <p className="lead">{t.pillars.lead}</p>
-        <div className="grid-2">
-          <div className="stele">
-            <h3>{t.pillars.xr}</h3>
-            <p style={{ color: 'var(--ink-soft)', fontWeight: 300 }}>{t.pillars.xrNote}</p>
-            <pre style={{ marginTop: '1em' }}>
-              <code>{`name: uart\nkind: ip\nlayer: L4\nparams:\n  fifoDepth: { default: 8 }\n\n$ ran solve uart\n✔ solve 通过（1 实例，0 违规）`}</code>
-            </pre>
-            <a className="brush-link" href="https://openxirang.github.io/xirang/">
-              {t.pillars.enterXr}
-            </a>
-          </div>
-          <div className="stele">
-            <h3>{t.pillars.smu}</h3>
-            <p style={{ color: 'var(--ink-soft)', fontWeight: 300 }}>{t.pillars.smuNote}</p>
-            <pre style={{ marginTop: '1em' }}>
-              <code>{`$ smu convert uart.svd -b tock-registers\npub mod uart {\n  register_bitfields! [u32,\n    pub CTRL [\n      EN OFFSET(0) NUMBITS(1) [],\n      IRQ OFFSET(2) NUMBITS(1) [],\n    ],\n  ];\n}`}</code>
-            </pre>
-            <a className="brush-link" href="https://openxirang.github.io/shoumu/">
-              {t.pillars.enterSmu}
-            </a>
+    <>
+      <section className="cover">
+        <Scene />
+        <div className="inscription">
+          <h1>{t.hero.title}<span className="stamp" aria-hidden="true">藏</span></h1>
+          <p className="subtitle">{t.hero.tag}</p>
+          <div className="entries">
+            <a href={projects.xirang}>{t.pillars.xr}<i className="arrow" /></a>
+            <a href={projects.shoumu}>{t.pillars.smu}<i className="arrow" /></a>
           </div>
         </div>
-        <p className="arg-flags" style={{ marginTop: '1.2em', textAlign: 'center' }}>
-          {t.pillars.link}
-        </p>
       </section>
-
-      <section className="sec">
-        <h2>
-          <i className="seal-dot" />
-          {t.atlas.title}
-        </h2>
-        <p className="lead">{t.atlas.lead}</p>
-        <div className="stele">
-          <dl className="kv">
-            <dt>{t.atlas.active}</dt>
-            <dd>{catalog.active}</dd>
-            <dt>{t.atlas.repos}</dt>
-            <dd>{catalog.repos}</dd>
-            <dt>{t.atlas.legacy}</dt>
-            <dd>{catalog.legacy}</dd>
+      <div className="folio">
+        <section className="confluence">
+          <h2>{t.pillars.title}</h2>
+          <p>{t.hero.lead}</p>
+          <div className="projects">
+            <a href={projects.xirang}>
+              <h3>{t.pillars.xr}<i className="arrow" /></h3>
+              {t.pillars.xrNote}
+            </a>
+            <a href={projects.shoumu}>
+              <h3>{t.pillars.smu}<i className="arrow" /></h3>
+              {t.pillars.smuNote}
+            </a>
+          </div>
+        </section>
+        <section className="spread">
+          <div>
+            <h2>{t.atlas.title}</h2>
+            <p>{t.atlas.lead}</p>
+            <button className="brush-link" onClick={() => onGo('atlas')}>{t.atlas.enter}</button>
+          </div>
+          <dl className="counts">
+            <div><dt>{t.atlas.active}</dt><dd>{catalog.active}</dd></div>
+            <div><dt>{t.atlas.repos}</dt><dd>{catalog.repos}</dd></div>
+            <div><dt>{t.atlas.legacy}</dt><dd>{catalog.legacy}</dd></div>
           </dl>
-          <div style={{ marginTop: '16px' }}>
-            <button className="brush-link" onClick={() => onGo('atlas')}>
-              {t.nav.atlas}
-            </button>
-          </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </>
   );
 }
