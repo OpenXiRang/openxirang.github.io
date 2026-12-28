@@ -1,7 +1,6 @@
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'>
   <title>OpenXiRang</title>
-  <path fill='#1c2b26' fill-rule='evenodd' d='
-    M 118 688
+  <path fill='#1c2b26' d='M 118 688
     C 156 600 214 476 282 372
     C 330 292 372 212 434 188
     C 496 164 532 272 570 366
@@ -17,23 +16,7 @@
     C 424 336 394 440 358 540
     C 316 644 248 706 170 736
     L 144 704
-    Z
-    M 162 556
-    C 162 528 186 512 212 522
-    C 224 504 252 502 266 518
-    C 282 502 310 504 322 522
-    C 342 538 342 570 322 584
-    C 292 598 226 600 184 592
-    C 166 588 162 572 162 556
-    Z
-    M 830 512
-    C 830 488 852 474 874 484
-    C 886 468 912 468 922 484
-    C 940 498 940 526 922 540
-    C 898 552 856 554 828 546
-    C 816 542 816 522 830 512
-    Z
-  '/>
+    Z'/>
   <path fill='#1c2b26' d='M 252 830
     C 246 804 272 788 298 798
     C 310 782 338 780 352 794
@@ -53,10 +36,14 @@
     C 758 750 760 712 788 696
     C 814 712 824 748 802 772
     C 796 780 788 780 784 772 Z'/>
-  <path fill='#1c2b26' d='M 870 808
-    C 850 786 856 752 884 740
-    C 906 758 908 792 884 810
-    C 878 815 874 813 870 808 Z'/>
+  <g fill='#1c2b26' transform='translate(886 782) scale(0.52)'>
+    <ellipse cx='34' cy='0' rx='34' ry='23' transform='rotate(8)'/>
+    <ellipse cx='34' cy='0' rx='34' ry='23' transform='rotate(80)'/>
+    <ellipse cx='34' cy='0' rx='34' ry='23' transform='rotate(152)'/>
+    <ellipse cx='34' cy='0' rx='34' ry='23' transform='rotate(224)'/>
+    <ellipse cx='34' cy='0' rx='34' ry='23' transform='rotate(296)'/>
+    <circle r='22'/>
+  </g>
   <g fill='none' stroke='#1c2b26' stroke-width='10' stroke-linecap='round'>
     <path d='M 690 240 q 12 -13 22 0 q 10 -13 22 0'/>
     <path d='M 762 198 q 10 -11 18 0 q 8 -11 18 0'/>
