@@ -36,14 +36,7 @@
     C 758 750 760 712 788 696
     C 814 712 824 748 802 772
     C 796 780 788 780 784 772 Z'/>
-  <g fill='#1c2b26' transform='translate(886 782) scale(0.52)'>
-    <ellipse cx='34' cy='0' rx='34' ry='23' transform='rotate(8)'/>
-    <ellipse cx='34' cy='0' rx='34' ry='23' transform='rotate(80)'/>
-    <ellipse cx='34' cy='0' rx='34' ry='23' transform='rotate(152)'/>
-    <ellipse cx='34' cy='0' rx='34' ry='23' transform='rotate(224)'/>
-    <ellipse cx='34' cy='0' rx='34' ry='23' transform='rotate(296)'/>
-    <circle r='22'/>
-  </g>
+  <path fill='#1c2b26' d='M 894 806C 870 782 874 748 900 732C 924 748 928 784 908 804C 902 810 898 810 894 806 Z'/>
   <g fill='none' stroke='#1c2b26' stroke-width='10' stroke-linecap='round'>
     <path d='M 690 240 q 12 -13 22 0 q 10 -13 22 0'/>
     <path d='M 762 198 q 10 -11 18 0 q 8 -11 18 0'/>

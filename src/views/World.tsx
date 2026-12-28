@@ -9,7 +9,6 @@ export default function World({ t, onGo }: { t: Dict; onGo: (v: View) => void })
       <section className="hero">
         <h1>
           {t.hero.title}
-          <span className="zh-name">{t.hero.zh}</span>
         </h1>
         <p className="lead">{t.hero.lead}</p>
         <div className="actions">

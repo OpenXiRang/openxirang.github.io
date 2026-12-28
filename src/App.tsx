@@ -24,14 +24,7 @@ function Logo() {
         <path d="M782 830C810 816 838 810 864 812" />
       </g>
       <path fill="currentColor" d="M784 772C758 750 760 712 788 696C814 712 824 748 802 772C796 780 788 780 784 772Z" />
-      <g fill="currentColor" transform="translate(886 782) scale(0.52)">
-        <ellipse cx="34" rx="34" ry="23" transform="rotate(8)" />
-        <ellipse cx="34" rx="34" ry="23" transform="rotate(80)" />
-        <ellipse cx="34" rx="34" ry="23" transform="rotate(152)" />
-        <ellipse cx="34" rx="34" ry="23" transform="rotate(224)" />
-        <ellipse cx="34" rx="34" ry="23" transform="rotate(296)" />
-        <circle r="22" />
-      </g>
+      <path fill="currentColor" d="M894 806C870 782 874 748 900 732C924 748 928 784 908 804C902 810 898 810 894 806Z" />
       <g fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="round">
         <path d="M690 240q12-13 22 0q10-13 22 0" />
         <path d="M762 198q10-11 18 0q8-11 18 0" />
@@ -53,7 +46,7 @@ export default function App() {
         <a className="brand" href="https://openxirang.github.io/">
           <Logo />
           <span className="brand-name">{t.hero.title}</span>
-          <span className="brand-latin">{t.hero.zh}</span>
+          <span className="brand-latin">- {t.hero.zh}</span>
         </a>
         <span className="brand-tag">{t.hero.tag}</span>
         <div className="celestial" role="group" aria-label="appearance">
