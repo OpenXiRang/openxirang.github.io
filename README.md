@@ -11,6 +11,15 @@
 
 </div>
 
+<div align="center">
+
+<a href="https://openxirang.github.io/">Homepage</a> ·
+<a href="https://openxirang.github.io/xirang/">XiRang</a> ·
+<a href="https://openxirang.github.io/shoumu/">ShouMu</a> ·
+<a href="https://github.com/OpenXiRang">OpenXiRang</a>
+
+</div>
+
 <hr>
 
 <h3>Development</h3>
