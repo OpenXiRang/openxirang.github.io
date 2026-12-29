@@ -1,3 +1,5 @@
+import { Mountains, Branch } from '../art/Vignette';
+import { BrushArrow } from '../art/Brush';
 import { projects } from '../projects';
 import Scene from '../art/Scene';
 import type { Dict } from '../i18n';
@@ -14,8 +16,8 @@ export default function World({ t, onGo }: { t: Dict; onGo: (v: View) => void })
           <h1>{t.hero.title}<span className="stamp" aria-hidden="true">藏</span></h1>
           <p className="subtitle">{t.hero.tag}</p>
           <div className="entries">
-            <a href={projects.xirang}>{t.pillars.xr}<i className="arrow" /></a>
-            <a href={projects.shoumu}>{t.pillars.smu}<i className="arrow" /></a>
+            <a href={projects.xirang}>{t.pillars.xr}<BrushArrow /></a>
+            <a href={projects.shoumu}>{t.pillars.smu}<BrushArrow /></a>
           </div>
         </div>
       </section>
@@ -25,10 +27,12 @@ export default function World({ t, onGo }: { t: Dict; onGo: (v: View) => void })
           <p>{t.hero.lead}</p>
           <div className="projects">
             <a href={projects.xirang}>
+              <Mountains />
               <h3>{t.pillars.xr}<i className="arrow" /></h3>
               {t.pillars.xrNote}
             </a>
             <a href={projects.shoumu}>
+              <Branch />
               <h3>{t.pillars.smu}<i className="arrow" /></h3>
               {t.pillars.smuNote}
             </a>
