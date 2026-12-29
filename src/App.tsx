@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Sky } from './art/Brush';
 import Scene from './art/Scene';
 import { projects } from './projects';
@@ -34,12 +34,21 @@ export default function App() {
   const t = dict[lang];
   const front = view === 'world';
 
+  const content = useRef<HTMLElement>(null);
+  const followEntry = useRef(false);
+
+  useLayoutEffect(() => {
+    if (followEntry.current) content.current?.focus({ preventScroll: true });
+    followEntry.current = false;
+  }, [view]);
+
   function navigate(next: ViewId) {
     if (next === 'world' && initialLayer()) {
       const url = new URL(location.href);
       url.searchParams.delete('layer');
       history.replaceState(null, '', url);
     }
+    followEntry.current = !!content.current?.contains(document.activeElement);
     setView(next);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -85,7 +94,7 @@ export default function App() {
 
       <main className="stage">
         {!front && <Scene />}
-        <section className="view" key={view}>
+        <section className="view" key={view} ref={content} tabIndex={-1} aria-label={t.nav[view]}>
           {view === 'world' && <World t={t} onGo={navigate} />}
           {view === 'atlas' && <Atlas t={t} />}
         </section>

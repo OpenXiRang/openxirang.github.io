@@ -77,11 +77,12 @@ export default function Atlas({ t }: { t: Dict }) {
         </div>
 
         <div className="stele" style={{ marginTop: '14px' }}>
-          <h3 aria-live="polite">
-            {t.atlas.rows(rows.length)} · {catalog.active} {t.atlas.active} · {catalog.repos}{' '}
-            {t.atlas.repos}
+          <h3 id="catalog-title" aria-live="polite" aria-atomic="true">
+            <span>{t.atlas.rows(rows.length)}</span>
+            <span>{catalog.active} {t.atlas.active}</span>
+            <span>{catalog.repos} {t.atlas.repos}</span>
           </h3>
-          <div className="scroll-table" key={stratum + ':' + key} tabIndex={0}>
+          <div className="scroll-table" role="region" aria-labelledby="catalog-title" key={stratum + ':' + key} tabIndex={0}>
             <table>
               <thead>
                 <tr>
