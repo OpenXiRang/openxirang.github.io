@@ -30,7 +30,7 @@ def load_index(path: str | None) -> dict:
     if DEFAULT_INDEX.is_file():
         return yaml.safe_load(DEFAULT_INDEX.read_text(encoding="utf-8")) or {}
     with urllib.request.urlopen(REMOTE, timeout=30) as r:
-        return yaml.safe_load(r.read_text(encoding="utf-8")) or {}
+        return yaml.safe_load(r.read().decode("utf-8")) or {}
 
 
 def build(doc: dict) -> dict:
