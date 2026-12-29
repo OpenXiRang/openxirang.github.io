@@ -41,12 +41,14 @@
 .brush-link:hover::after { transform: scaleX(.65); }
 .inside .view { padding-top: clamp(42px, 7svh, 108px); }
 .hero { margin-bottom: clamp(44px, 7vw, 86px); }
-.hero h1 { font-size: clamp(2.55rem, min(12vw, 6.5vw + 1rem), 6.3rem); letter-spacing: -.025em; }
+.hero h1 { font-size: clamp(2rem, 5vw + 1rem, 5.5rem); letter-spacing: -.012em; line-height: 1.36; }
 .hero h1:lang(zh) {
   font: 400 clamp(2.9rem, 5.32vw, 5.8rem)/1.16 var(--brush);
   letter-spacing: .055em;
 }
 .lead { max-width: 56ch; margin-block: 1.2em; font-size: 1.08rem; }
+.lead:lang(en) { font-size: clamp(1.06rem, .94rem + .34vw, 1.22rem); }
+.brush-input:lang(en) { font-size: 1.1rem; }
 .sec, .canon-block + .canon-block { margin-block: clamp(45px, 6vw, 85px); }
 .stele { min-width: 0; }
 .stele h3, .canon-block h3 { margin-block: .85em; overflow-wrap: anywhere; }
