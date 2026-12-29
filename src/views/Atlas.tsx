@@ -19,10 +19,23 @@ const STRATA = [
 
 type Row = (typeof catalog.rows)[number];
 
+export function initialLayer() {
+  const layer = new URLSearchParams(location.search).get('layer');
+  return STRATA.find(s => s === layer);
+}
+
 export default function Atlas({ t }: { t: Dict }) {
-  const [stratum, setStratum] = useState<string>('ALL');
+  const [stratum, selectLayer] = useState<string>(initialLayer() ?? 'ALL');
   const [q, setQ] = useState('');
   const key = q.trim().toLowerCase();
+
+  function setStratum(layer: string) {
+    selectLayer(layer);
+    const url = new URL(location.href);
+    if (layer === 'ALL') url.searchParams.delete('layer');
+    else url.searchParams.set('layer', layer);
+    history.replaceState(null, '', url);
+  }
 
   const rows: Row[] = useMemo(() => {
     let out = catalog.rows.filter((r) => !r.legacy);
@@ -36,25 +49,26 @@ export default function Atlas({ t }: { t: Dict }) {
       <section className="hero">
         <h1>{t.atlas.title}</h1>
         <p className="lead">{t.atlas.lead}</p>
-        <input
-          className="brush-input"
-          value={q}
-          placeholder={t.atlas.search}
-          onChange={(e) => setQ(e.target.value)}
-          aria-label={t.atlas.search}
-        />
+        <label className="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.2" /><path d="m15 15 6 6" />
+          </svg>
+          <input type="search" className="brush-input" value={q}
+            placeholder={t.atlas.search} aria-label={t.atlas.search}
+            onChange={(e) => setQ(e.target.value)} />
+        </label>
       </section>
 
       <section className="sec">
-        <div className="chip-row" role="tablist" aria-label="strata">
-          <button className="chip" data-active={stratum === 'ALL'} onClick={() => setStratum('ALL')}>
+        <div className="chip-row" role="group" aria-label={t.atlas.stratum}>
+          <button className="chip" aria-pressed={stratum === 'ALL'} onClick={() => setStratum('ALL')}>
             {t.atlas.all}
           </button>
           {STRATA.map((s) => (
             <button
               key={s}
               className="chip"
-              data-active={stratum === s}
+              aria-pressed={stratum === s}
               onClick={() => setStratum(s)}
             >
               {s}
@@ -63,11 +77,11 @@ export default function Atlas({ t }: { t: Dict }) {
         </div>
 
         <div className="stele" style={{ marginTop: '14px' }}>
-          <h3>
+          <h3 aria-live="polite">
             {t.atlas.rows(rows.length)} · {catalog.active} {t.atlas.active} · {catalog.repos}{' '}
             {t.atlas.repos}
           </h3>
-          <div className="scroll-table">
+          <div className="scroll-table" key={stratum + ':' + key} tabIndex={0}>
             <table>
               <thead>
                 <tr>
@@ -81,7 +95,9 @@ export default function Atlas({ t }: { t: Dict }) {
                 {rows.map((r) => (
                   <tr key={r.name}>
                     <td className="cmd-name">{r.name}</td>
-                    <td className="arg-flags">{r.repo}</td>
+                    <td className="arg-flags">
+                      <a className="repo" href={'https://github.com/OpenXiRang/' + r.repo}>{r.repo}</a>
+                    </td>
                     <td>{r.stratum}</td>
                     <td>{r.spec}</td>
                   </tr>
@@ -89,6 +105,11 @@ export default function Atlas({ t }: { t: Dict }) {
               </tbody>
             </table>
           </div>
+          {!rows.length && (
+            <button className="brush-link" onClick={() => { setQ(''); setStratum('ALL'); }}>
+              {t.atlas.reset}
+            </button>
+          )}
         </div>
       </section>
     </div>

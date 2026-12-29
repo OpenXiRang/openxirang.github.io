@@ -5,7 +5,7 @@ import { projects } from './projects';
 import { dict } from './i18n';
 import { useLang, useTheme } from './theme';
 import World from './views/World';
-import Atlas from './views/Atlas';
+import Atlas, { initialLayer } from './views/Atlas';
 import './styles/base.css';
 import './styles/scroll.css';
 import './styles/scene.css';
@@ -28,13 +28,18 @@ function Logo() {
 }
 
 export default function App() {
-  const [view, setView] = useState<ViewId>('world');
+  const [view, setView] = useState<ViewId>(() => initialLayer() ? 'atlas' : 'world');
   const theme = useTheme();
   const [lang, setLang] = useLang();
   const t = dict[lang];
   const front = view === 'world';
 
   function navigate(next: ViewId) {
+    if (next === 'world' && initialLayer()) {
+      const url = new URL(location.href);
+      url.searchParams.delete('layer');
+      history.replaceState(null, '', url);
+    }
     setView(next);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }

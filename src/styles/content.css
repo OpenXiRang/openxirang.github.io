@@ -109,9 +109,22 @@
   font: .88rem var(--font-mono);
   padding: .8em .3em;
   color: var(--ink-soft);
-  border-bottom: 2px solid transparent;
+  position: relative;
 }
-.chip[data-active='true'] { color: var(--seal); border-color: currentColor; }
+.chip:hover { color: var(--seal); }
+.chip[aria-pressed='true'] { color: var(--seal); }
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--seal);
+  border-radius: 100% 8%;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform .46s var(--ease-ink);
+}
+.chip[aria-pressed='true']::after { transform: none; }
 
 .confluence {
   text-align: center;
@@ -141,3 +154,6 @@
   transition: transform .85s var(--ease-ink), color .72s;
 }
 a:is(:hover,:focus-visible) .vignette { color: var(--ink); transform: translateY(-7px); }
+
+.repo { color: var(--celadon); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .32em; }
+.repo:hover { text-decoration-color: currentColor; }
