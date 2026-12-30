@@ -3,6 +3,10 @@ name: pages
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [index-updated, released]
+  schedule:
+    - cron: "17 0 1,16 * *"
   workflow_dispatch:
 
 permissions:
@@ -24,7 +28,7 @@ jobs:
         with:
           python-version: '3.14'
       - run: pip install pyyaml
-      - run: python scripts/gen_catalog.py
+      - run: python scripts/gen_catalog.py --fallback-existing
       - run: npm install
       - run: npm run build
       - run: pip install playwright && python -m playwright install chromium --with-deps

@@ -1,0 +1,107 @@
+name: catalog-sync
+
+on:
+  repository_dispatch:
+    types: [index-updated, released]
+  schedule:
+    - cron: "43 23 1,16 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: pip install pyyaml
+
+      - name: Sync catalog snapshot from OpenXiRang/index
+        run: python scripts/gen_catalog.py --fallback-existing
+
+      - name: Check for catalog changes
+        id: diff
+        run: |
+          if git diff --quiet -- src/data/catalog.generated.ts; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "catalog already up to date"
+            exit 0
+          fi
+          if [ -n "$(git diff --name-only -- . ':!src/data/catalog.generated.ts')" ]; then
+            echo "::error::unexpected file changed outside src/data/catalog.generated.ts"
+            git diff --stat
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Verify site build and browser checks
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          pip install playwright && python -m playwright install chromium --with-deps
+          python scripts/check_site.py
+
+      - name: Open or update bot/catalog pull request
+        id: pr
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B bot/catalog
+          git commit -sm "chore(site): sync catalog from OpenXiRang/index." -- src/data/catalog.generated.ts
+          git push --force origin bot/catalog
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          if [ -z "$(gh pr list --head bot/catalog --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head bot/catalog --base main \
+              --title "chore(site): sync catalog from OpenXiRang/index." \
+              --body "$(git show --stat --oneline HEAD | tail -n +2)"
+          fi
+
+      - name: Auto-squash merge verified bot pull request
+        if: steps.pr.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pr=$(gh pr list --head bot/catalog --state open --json number --jq '.[0].number')
+          [ -n "$pr" ] || { echo "no open pull request"; exit 0; }
+          view=$(gh pr view "$pr" --json author,headRepository,headRepositoryOwner,files,commits)
+          author=$(echo "$view" | jq -r '.author.login')
+          owner=$(echo "$view" | jq -r '.headRepositoryOwner.login')
+          repo=$(echo "$view" | jq -r '.headRepository.name')
+          if [ "$author" != "app/github-actions" ] && [ "$author" != "github-actions" ]; then
+            echo "opened by $author; left for review"
+            exit 0
+          fi
+          if [ "$owner/$repo" != "$GITHUB_REPOSITORY" ]; then
+            echo "head is $owner/$repo, not this repository; left for review"
+            exit 0
+          fi
+          others=$(echo "$view" | jq -r '.files[].path' | grep -vxF 'src/data/catalog.generated.ts' || true)
+          if [ -n "$others" ]; then
+            echo "touches $others; left for review"
+            exit 0
+          fi
+          strangers=$(echo "$view" | jq -r '.commits[].authors[].email' | grep -vxF '41898282+github-actions[bot]@users.noreply.github.com' || true)
+          if [ -n "$strangers" ]; then
+            echo "commits by $strangers; left for review"
+            exit 0
+          fi
+          gh pr merge "$pr" --squash --delete-branch
+          gh workflow run pages.yml --ref main
